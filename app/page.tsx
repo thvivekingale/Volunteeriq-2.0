@@ -1,65 +1,163 @@
-import Image from "next/image";
+import Link from 'next/link';
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-bg1 flex flex-col">
+      {/* Hero Section */}
+      <header className="relative overflow-hidden">
+        {/* Gradient overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(79, 70, 229, 0.04) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 80% 20%, rgba(13, 148, 136, 0.03) 0%, transparent 50%)',
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+
+        {/* Nav */}
+        <nav className="relative flex items-center justify-between px-6 md:px-12 py-4 border-b border-border1">
+          <div className="flex items-center gap-2">
+            <span
+              className="w-2 h-2 rounded-full animate-blink"
+              style={{ background: 'var(--teal)' }}
+            />
+            <span className="text-[14px] font-bold tracking-tight text-text1">
+              VolunteerIQ
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="px-4 py-2 text-[11px] font-semibold text-text2 hover:text-text1 transition-colors"
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/register"
+              className="px-4 py-2 rounded-lg text-[11px] font-semibold text-white bg-v-blue hover:bg-v-blue/90 transition-colors"
+            >
+              Get Started
+            </Link>
+          </div>
+        </nav>
+
+        {/* Hero content */}
+        <div className="relative max-w-3xl mx-auto px-6 pt-20 pb-24 text-center">
+          {/* Tag */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-bg3 border border-border1 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-v-teal" />
+            <span className="text-[10px] font-medium text-text2">
+              Smart Resource Allocation · Google Solution Challenge
+            </span>
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-text1 leading-tight mb-4 tracking-tight">
+            Intelligent Volunteer
+            <br />
+            <span style={{ color: 'var(--teal)' }}>Coordination</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="text-[14px] sm:text-base text-text2 max-w-lg mx-auto leading-relaxed mb-8">
+            AI-powered disaster relief platform that parses field reports,
+            scores urgency, and matches the right volunteers to critical needs — in real time.
+          </p>
+
+          <div className="flex items-center justify-center gap-3">
+            <Link
+              href="/dashboard"
+              className="px-6 py-3 rounded-lg text-[12px] font-bold text-white bg-v-blue hover:bg-v-blue/90 transition-all duration-200 shadow-lg"
+              style={{ boxShadow: 'var(--shadow-glow-blue)' }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Open Dashboard →
+            </Link>
+            <Link
+              href="/register"
+              className="px-6 py-3 rounded-lg text-[12px] font-bold text-text2 bg-bg3 border border-border2 hover:border-border3 hover:text-text1 transition-all duration-200"
             >
-              Learning
-            </a>{" "}
-            center.
+              Register NGO
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Stats Strip */}
+      <section className="border-y border-border1 bg-bg2">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border1">
+          {[
+            { value: '2,400+', label: 'Volunteers Deployed', color: 'var(--teal)' },
+            { value: '180+', label: 'Needs Resolved', color: 'var(--green)' },
+            { value: '< 8 min', label: 'Avg Response Time', color: 'var(--blue)' },
+          ].map(({ value, label, color }) => (
+            <div key={label} className="flex flex-col items-center py-6 px-4">
+              <span
+                className="text-2xl font-bold font-mono"
+                style={{ color }}
+              >
+                {value}
+              </span>
+              <span className="text-[10px] font-medium uppercase tracking-wider text-text3 mt-1">
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="max-w-4xl mx-auto px-6 py-20">
+        <h2 className="text-center text-xl font-bold text-text1 mb-2">How It Works</h2>
+        <p className="text-center text-[12px] text-text3 mb-12">Three steps from field report to deployed volunteer</p>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              step: '01',
+              title: 'Report',
+              desc: 'Field coordinators submit raw SMS or voice-transcribed reports from disaster zones.',
+              color: 'var(--blue)',
+            },
+            {
+              step: '02',
+              title: 'Parse & Score',
+              desc: 'Gemini AI extracts location, type, urgency, and generates a prioritization score.',
+              color: 'var(--teal)',
+            },
+            {
+              step: '03',
+              title: 'Match & Deploy',
+              desc: 'Volunteers are matched by skills, proximity, and availability — assigned in one click.',
+              color: 'var(--green)',
+            },
+          ].map(({ step, title, desc, color }) => (
+            <div
+              key={step}
+              className="group p-6 rounded-xl border border-border1 bg-bg2 hover:border-border3 hover:bg-bg3/50 transition-all duration-300 hover:shadow-md"
+            >
+              <span
+                className="inline-block text-[28px] font-bold font-mono mb-3"
+                style={{ color, opacity: 0.25 }}
+              >
+                {step}
+              </span>
+              <h3 className="text-[14px] font-bold text-text1 mb-2">{title}</h3>
+              <p className="text-[11px] text-text3 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-border1 bg-bg2">
+        <div className="max-w-4xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-v-teal" />
+            <span className="text-[11px] font-semibold text-text2">VolunteerIQ</span>
+          </div>
+          <p className="text-[10px] text-text4">
+            Built for Google Solution Challenge 2025 · Open Source
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </footer>
     </div>
   );
 }
